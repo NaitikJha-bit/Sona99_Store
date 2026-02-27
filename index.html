@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sona 99 Store | Smart Shopping</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--bg-gradient: linear-gradient(135deg,#eaf6ff,#c9eaff,#9bd6ff);
+--text-color:#003366;
+--glass: rgba(255,255,255,0.35);
+--nav-glass: rgba(255,255,255,0.25);
+}
+
+body.dark{
+--bg-gradient: linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+--text-color:#ffffff;
+--glass: rgba(255,255,255,0.08);
+--nav-glass: rgba(255,255,255,0.1);
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+transition:0.4s;
+}
+
+body{
+background:var(--bg-gradient);
+color:var(--text-color);
+overflow-x:hidden;
+}
+
+/* NAV */
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 8%;
+position:fixed;
+width:100%;
+top:0;
+z-index:1000;
+background:var(--nav-glass);
+backdrop-filter:blur(20px);
+}
+
+nav a{
+text-decoration:none;
+margin-left:25px;
+color:var(--text-color);
+font-weight:500;
+cursor:pointer;
+}
+
+.toggle-group{
+display:flex;
+align-items:center;
+gap:15px;
+margin-left:20px;
+}
+
+.toggle{
+cursor:pointer;
+font-size:18px;
+}
+
+.lang-btn{
+cursor:pointer;
+background:var(--glass);
+border:1px solid var(--text-color);
+color:var(--text-color);
+padding:2px 8px;
+border-radius:5px;
+font-size:14px;
+font-weight:600;
+}
+
+/* HERO - SHORTENED */
+.hero{
+height:60vh; /* Reduced from 75vh */
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:80px 20px 20px 20px; /* Adjusted for nav spacing */
+}
+
+.hero h2{
+font-size:38px; /* Slightly smaller */
+font-weight:800;
+margin-bottom:12px;
+}
+
+.hero p{
+max-width:550px;
+margin-bottom:20px;
+font-size:16px;
+opacity:0.9;
+}
+
+.hero button{
+padding:10px 28px;
+border:none;
+border-radius:40px;
+background:linear-gradient(45deg,#007bff,#00c6ff);
+color:white;
+font-weight:600;
+cursor:pointer;
+}
+
+/* SECTIONS */
+section{
+padding:80px 8%; /* Slightly tighter padding */
+text-align:center;
+}
+
+section h2{
+font-size:34px;
+margin-bottom:50px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:35px;
+}
+
+.card{
+background:var(--glass);
+backdrop-filter:blur(25px);
+padding:30px;
+border-radius:25px;
+box-shadow:0 15px 40px rgba(0,0,0,0.1);
+}
+
+.card img{
+width:100%;
+border-radius:20px;
+margin-bottom:20px;
+}
+
+.about{
+max-width:800px;
+margin:auto;
+font-size:18px;
+line-height:1.8;
+opacity:0.9;
+}
+
+/* CONTACT */
+.contact-box{
+max-width:850px;
+margin:auto;
+background:var(--glass);
+backdrop-filter:blur(25px);
+padding:50px;
+border-radius:30px;
+box-shadow:0 20px 50px rgba(0,0,0,0.1);
+}
+
+.button-group{
+margin-top:25px;
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:20px;
+}
+
+.btn{
+padding:14px 35px;
+border-radius:40px;
+color:white;
+text-decoration:none;
+font-weight:600;
+}
+
+.call{background:linear-gradient(45deg,#ff9800,#ff5722);}
+.whatsapp{background:linear-gradient(45deg,#25D366,#1ebe5d);}
+.directions{background:linear-gradient(45deg,#007bff,#00c6ff);}
+
+iframe{
+margin-top:35px;
+width:100%;
+height:400px;
+border:none;
+border-radius:25px;
+}
+
+.floating-wa{
+position:fixed;
+bottom:20px;
+right:20px;
+background:#25D366;
+color:white;
+width:60px;
+height:60px;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:28px;
+text-decoration:none;
+box-shadow:0 10px 25px rgba(0,0,0,0.2);
+z-index:1000;
+}
+
+footer{
+padding:30px;
+text-align:center;
+background:var(--nav-glass);
+backdrop-filter:blur(20px);
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<h1 id="nav-title">Sona 99 Store</h1>
+<div style="display:flex;align-items:center;">
+<a onclick="scrollToSection('home')" id="lnk-home">Home</a>
+<a onclick="scrollToSection('contact')" id="lnk-contact">Contact</a>
+<div class="toggle-group">
+<button class="lang-btn" onclick="toggleLang()" id="langBtn">HI</button>
+<span class="toggle" onclick="toggleMode()" id="modeIcon">🌙</span>
+</div>
+</div>
+</nav>
+
+<div class="hero" id="home">
+<h2 id="hero-h">Smart Shopping. Simple Prices.</h2>
+<p id="hero-p">Your neighborhood store for daily essentials, kitchenware, toys, gifts & more — all affordable, all convenient.</p>
+<button onclick="scrollToSection('contact')" id="hero-btn">Visit Our Store</button>
+</div>
+
+<section>
+<h2 id="highlight-h">✨ Store Highlights</h2>
+<div class="grid">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1534452203293-494d7ddbf7e0?auto=format&fit=crop&w=400&q=80">
+<h3 id="c1-h">Organized Layout</h3>
+<p id="c1-p">Clean shelves and easy navigation for smooth shopping experience.</p>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1556911220-e152066810f1?auto=format&fit=crop&w=400&q=80">
+<h3 id="c2-h">Kitchen Essentials</h3>
+<p id="c2-p">Containers, utensils and daily-use tools for every home.</p>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1558060370-d644479cb6f7?auto=format&fit=crop&w=400&q=80">
+<h3 id="c3-h">Toys & Gifts</h3>
+<p id="c3-p">Fun and affordable options for kids and families.</p>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=400&q=80">
+<h3 id="c4-h">Affordable Pricing</h3>
+<p id="c4-p">Best value products at budget-friendly prices.</p>
+</div>
+
+</div>
+</section>
+
+<section>
+<h2 id="about-h">🏬 About Sona 99</h2>
+<p class="about" id="about-p">
+Sona 99 Store is committed to offering quality products at everyday low prices.
+We focus on convenience, affordability, and customer satisfaction.
+</p>
+</section>
+
+<section id="contact">
+<h2 id="contact-h">📍 Contact & Location</h2>
+
+<div class="contact-box">
+<p><strong id="lbl-addr">Address:</strong> Basar Bigha Rd, Sohsarai, Bihar Sharif, Bihar 803118</p>
+<p><strong id="lbl-phone">Phone:</strong> +91 92633 13279</p>
+<p><strong id="lbl-email">Email:</strong> sonastore@email.com</p>
+<p><strong id="lbl-time">Timings:</strong> 9:00 AM – 9:00 PM (Open All Days)</p>
+
+<div class="button-group">
+<a href="tel:+919263313279" class="btn call" id="btn-call">Call for Orders</a>
+<a href="https://wa.me/919263313279" class="btn whatsapp" target="_blank" id="btn-wa">Chat on WhatsApp</a>
+<a href="https://www.google.com/maps/dir/?api=1&destination=Basar+Bigha+Rd+Sohsarai+Bihar+Sharif+Bihar+803118" target="_blank" class="btn directions" id="btn-dir">Get Directions</a>
+</div>
+
+<iframe 
+src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3611.897855663675!2d85.49842837537965!3d25.139151577749036!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39f2f39bab409a11%3A0xfc03673b7983191c!2sSONA%2099%20STORE!5e0!3m2!1sen!2sin!4v1709123456789!5m2!1sen!2sin" 
+allowfullscreen="" loading="lazy">
+</iframe>
+
+</div>
+</section>
+
+<a href="https://wa.me/919263313279" class="floating-wa" target="_blank">💬</a>
+
+<footer id="footer-text">
+© 2026 Sona 99 Store | Designed Professionally
+</footer>
+
+<script>
+const icon = document.getElementById("modeIcon");
+const langBtn = document.getElementById("langBtn");
+
+if(localStorage.getItem("theme")==="dark"){
+document.body.classList.add("dark");
+icon.textContent="☀";
+}
+
+function toggleMode(){
+document.body.classList.toggle("dark");
+const dark=document.body.classList.contains("dark");
+localStorage.setItem("theme",dark?"dark":"light");
+icon.textContent=dark?"☀":"🌙";
+}
+
+function scrollToSection(id){
+document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
+
+/* Enhanced Language Toggle */
+let currentLang="en";
+
+const texts = {
+    hi: {
+        home: "होम", contact: "संपर्क", heroH: "स्मार्ट शॉपिंग। सरल दाम।",
+        heroP: "दैनिक आवश्यक वस्तुओं, रसोई के सामान, खिलौने, उपहार और बहुत कुछ के लिए आपका स्टोर।",
+        heroB: "हमारे स्टोर पर आएं", highlightH: "✨ स्टोर की विशेषताएं",
+        c1h: "व्यवस्थित लेआउट", c1p: "बेहतर खरीदारी के लिए साफ शेल्फ और आसान रास्ता।",
+        c2h: "रसोई का सामान", c2p: "हर घर के लिए कंटेनर, बर्तन और दैनिक उपयोग के उपकरण।",
+        c3h: "खिलौने और उपहार", c3p: "बच्चों और परिवारों के लिए मजेदार और किफायती विकल्प।",
+        c4h: "किफायती कीमत", c4p: "बजट के अनुकूल कीमतों पर सर्वोत्तम उत्पाद।",
+        aboutH: "🏬 सोना 99 के बारे में", aboutP: "सोना 99 स्टोर हर दिन कम कीमतों पर गुणवत्तापूर्ण उत्पाद देने के लिए प्रतिबद्ध है।",
+        contactH: "📍 संपर्क और स्थान", addr: "पता:", phone: "फोन:", email: "ईमेल:", time: "समय:",
+        call: "ऑर्डर के लिए कॉल करें", wa: "व्हाट्सएप चैट", dir: "रास्ता देखें",
+        footer: "© 2026 सोना 99 स्टोर | पेशेवर रूप से डिज़ाइन किया गया"
+    },
+    en: {
+        home: "Home", contact: "Contact", heroH: "Smart Shopping. Simple Prices.",
+        heroP: "Your neighborhood store for daily essentials, kitchenware, toys, gifts & more — all affordable, all convenient.",
+        heroB: "Visit Our Store", highlightH: "✨ Store Highlights",
+        c1h: "Organized Layout", c1p: "Clean shelves and easy navigation for smooth shopping experience.",
+        c2h: "Kitchen Essentials", c2p: "Containers, utensils and daily-use tools for every home.",
+        c3h: "Toys & Gifts", c3p: "Fun and affordable options for kids and families.",
+        c4h: "Affordable Pricing", c4p: "Best value products at budget-friendly prices.",
+        aboutH: "🏬 About Sona 99", aboutP: "Sona 99 Store is committed to offering quality products at everyday low prices.",
+        contactH: "📍 Contact & Location", addr: "Address:", phone: "Phone:", email: "Email:", time: "Timings:",
+        call: "Call for Orders", wa: "Chat on WhatsApp", dir: "Get Directions",
+        footer: "© 2026 Sona 99 Store | Designed Professionally"
+    }
+};
+
+function toggleLang(){
+    currentLang = (currentLang === "en") ? "hi" : "en";
+    langBtn.textContent = (currentLang === "en") ? "HI" : "EN";
+    
+    const t = texts[currentLang];
+    document.getElementById("lnk-home").textContent = t.home;
+    document.getElementById("lnk-contact").textContent = t.contact;
+    document.getElementById("hero-h").textContent = t.heroH;
+    document.getElementById("hero-p").textContent = t.heroP;
+    document.getElementById("hero-btn").textContent = t.heroB;
+    document.getElementById("highlight-h").textContent = t.highlightH;
+    document.getElementById("c1-h").textContent = t.c1h; document.getElementById("c1-p").textContent = t.c1p;
+    document.getElementById("c2-h").textContent = t.c2h; document.getElementById("c2-p").textContent = t.c2p;
+    document.getElementById("c3-h").textContent = t.c3h; document.getElementById("c3-p").textContent = t.c3p;
+    document.getElementById("c4-h").textContent = t.c4h; document.getElementById("c4-p").textContent = t.c4p;
+    document.getElementById("about-h").textContent = t.aboutH;
+    document.getElementById("about-p").textContent = t.aboutP;
+    document.getElementById("contact-h").textContent = t.contactH;
+    document.getElementById("lbl-addr").textContent = t.addr;
+    document.getElementById("lbl-phone").textContent = t.phone;
+    document.getElementById("lbl-email").textContent = t.email;
+    document.getElementById("lbl-time").textContent = t.time;
+    document.getElementById("btn-call").textContent = t.call;
+    document.getElementById("btn-wa").textContent = t.wa;
+    document.getElementById("btn-dir").textContent = t.dir;
+    document.getElementById("footer-text").textContent = t.footer;
+}
+</script>
+
+</body>
+</html>
